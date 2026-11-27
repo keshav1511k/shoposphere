@@ -255,49 +255,13 @@
   ],
   "users": [
     {
-      "firstname": "keshav",
-      "lastname": "kumar",
-      "contact": "9876543210",
-      "dob": "2003-12-25",
-      "email": "keshav15118225@gmail.com",
-      "password": "15118225e",
-      "id": "SzmMpdECfcE"
-    },
-    {
-      "firstname": "Aman",
+      "firstname": "Keshav",
       "lastname": "Kumar",
-      "contact": "9876543310",
-      "dob": "2003-09-13",
-      "email": "aman@gmail.com",
-      "password": "123456",
-      "id": "wYZqxYvFS9k"
-    },
-    {
-      "firstname": "Shiva ",
-      "lastname": "Jee",
-      "contact": "7004251371",
-      "dob": "2004-10-16",
-      "email": "shiva@gmail.com",
-      "password": "123456",
-      "id": "FsFeVK4RIMA"
-    },
-    {
-      "firstname": "Rohit ",
-      "lastname": "Kumar",
-      "contact": "9798979897",
+      "contact": "7878767675",
       "dob": "2003-01-01",
-      "email": "rohit@gmail.com",
-      "password": "987654",
-      "id": "Pyj3ua0gLqY"
-    },
-    {
-      "firstname": "Shivam",
-      "lastname": "Kumar",
-      "contact": "9567987645",
-      "dob": "2003-07-03",
-      "email": "shivam@gmail.com",
-      "password": "000000",
-      "id": "XVnucnhsqNM"
+      "email": "keshav15118225@gmail.com",
+      "password": "1234",
+      "id": "5xhwbcSWKBU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
