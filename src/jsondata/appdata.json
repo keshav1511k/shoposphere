@@ -262,6 +262,15 @@
       "email": "keshav15118225@gmail.com",
       "password": "1234",
       "id": "5xhwbcSWKBU"
+    },
+    {
+      "firstname": "Shiva ",
+      "lastname": "Jee",
+      "contact": "7004251371",
+      "dob": "2004-10-16",
+      "email": "shiva@gmail.com",
+      "password": "1610",
+      "id": "lRiy0vnYjis"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
