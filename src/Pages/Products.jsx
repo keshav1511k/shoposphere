@@ -79,7 +79,7 @@ const Products = () => {
                         let { id, title, category, image, price, rating } = elem
 
                         return (
-                            <div className="card" key={id} onClick={() => handleViewMoreBtn(id)}>
+                            <div className="card" key={id}>
                                 <div className="category">{category}</div>
 
                                 <img src={image} alt="" />
@@ -96,6 +96,14 @@ const Products = () => {
                                         ₹{Math.floor(price * 92.65)}.00/-
                                     </div>
                                 </div>
+
+                                {/* Add to Cart Button */}
+
+                                {bool?<></>:<div className="btn">
+                                    <button onClick={() => handleViewMoreBtn(id)}>
+                                        View More
+                                    </button>
+                                </div>}
                             </div>
                         )
                     })}

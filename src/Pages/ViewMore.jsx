@@ -42,6 +42,14 @@ const ViewMore = () => {
       bool ? navigate('/adminportal/products') : navigate('/usersportal/products')
     }
 
+    // =========== Add to cart =========== //
+
+    let addToCart = async () => {
+      let cartData = await axios.get(`http://localhost:4000/products/${productId}`)
+      await axios.post(`http://localhost:4000/carts`, cartData.data)
+      // console.log(cartData.data);
+    }
+
   return (
     <>
       <div className="viewmore">
@@ -69,7 +77,7 @@ const ViewMore = () => {
                 <button onClick={handleDelete}>
                   Delete
                 </button> :
-                <button>
+                <button onClick={addToCart}>
                   Add to Cart
                 </button>}
               </div>
