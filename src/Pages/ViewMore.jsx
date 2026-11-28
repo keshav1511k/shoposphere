@@ -1,6 +1,6 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import './ViewMore.css'
 import { toast } from 'react-toastify'
 
@@ -8,6 +8,10 @@ const ViewMore = () => {
     let params = useParams()
     let productId = params.id
     // console.log(productId)
+
+    const location = useLocation()
+    const path = location.pathname
+    let bool = path.startsWith('/adminportal')
 
     const navigate = useNavigate()
     
@@ -34,12 +38,16 @@ const ViewMore = () => {
       }
     }
 
+    let handleClose = () => {
+      bool ? navigate('/adminportal/products') : navigate('/usersportal/products')
+    }
+
   return (
     <>
       <div className="viewmore">
         <div className="card">
           <div className="close">
-            <button onClick={()=>navigate('/adminportal/products')}>Close</button>
+            <button onClick={handleClose}>Close</button>
           </div>
           <div className="left">
             <div className="category">{category}</div>
@@ -57,9 +65,13 @@ const ViewMore = () => {
               </div>
               <div className="price">₹{Math.floor(price * 92.65)}.00/-</div>
               <div className="delete">
+                {bool ? 
                 <button onClick={handleDelete}>
                   Delete
-                </button>
+                </button> :
+                <button>
+                  Add to Cart
+                </button>}
               </div>
             </div>
           </div>

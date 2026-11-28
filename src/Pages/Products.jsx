@@ -1,9 +1,12 @@
 
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 const Products = () => {
+    const location = useLocation()
+    let path = location.pathname
+    let bool = path.startsWith('/adminportal')
 
     let [products, setProducts] = useState([])
     let [selectedCategory, setSelectedCategory] = useState('all')
@@ -20,7 +23,12 @@ const Products = () => {
     const navigate = useNavigate()
 
     let handleViewMoreBtn = (id) => {
-        navigate(`/adminportal/viewmore/${id}`)
+        if (bool){
+            navigate(`/adminportal/viewmore/${id}`)
+        }else{
+            navigate(`/usersportal/viewmore/${id}`)
+        }
+        
     }
 
     // Category links
@@ -44,9 +52,11 @@ const Products = () => {
                 <div className="head">
                     <h1>All Products</h1>
 
+                    {bool && 
                     <button onClick={() => navigate('/adminportal/addproducts')}>
                         Add Product
-                    </button>
+                    </button>}
+                    
                 </div>
 
                 {/* Category Links */}
