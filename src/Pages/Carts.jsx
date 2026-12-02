@@ -35,48 +35,37 @@ const Carts = () => {
     return (
         <>
             <div className="carts">
-
                 <div className="head">
                     <div>
                         <span>YOUR SHOPPING BAG</span>
                         <h1>My Cart</h1>
                     </div>
-
                     <button onClick={() => navigate('/usersportal/products')}>
                         Continue Shopping
                     </button>
                 </div>
-
                 <div className="cart-content">
-
                     <div className="container">
                         {products.length > 0 ? (
                             products.map((elem) => {
                                 let { id, title, category, image, price, rating } = elem
-
                                 return (
                                     <div className="card" key={id}>
-
                                         <div className="category">{category}</div>
-
                                         <div className="image">
                                             <img src={image} alt={title} />
                                         </div>
-
                                         <div className="details">
                                             <div className="title">{title}</div>
-
                                             <div className="box">
                                                 <div className="rating">
                                                     <div className="rate">{rating?.rate}</div>
                                                     <div className="count">{rating?.count}</div>
                                                 </div>
-
                                                 <div className="price">
                                                     ₹{Math.floor(price * 92.65)}.00/-
                                                 </div>
                                             </div>
-
                                             <div className="btn">
                                                 <button onClick={() => handleDelete(id)}>
                                                     <i className="fa-solid fa-trash"></i>
@@ -84,7 +73,6 @@ const Carts = () => {
                                                 </button>
                                             </div>
                                         </div>
-
                                     </div>
                                 )
                             })
@@ -93,7 +81,6 @@ const Carts = () => {
                                 <i className="fa-solid fa-cart-shopping"></i>
                                 <h2>Your Cart is Empty!</h2>
                                 <p>Looks like you haven't added anything to your cart yet.</p>
-
                                 <button onClick={() => navigate('/usersportal/products')}>
                                     Explore Products
                                 </button>
@@ -104,35 +91,28 @@ const Carts = () => {
                     {products.length > 0 && (
                         <div className="cart-summary">
                             <h2>Order Summary</h2>
-
                             <div className="summary-row">
                                 <span>Total Items</span>
                                 <span>{products.length}</span>
                             </div>
-
                             <div className="summary-row">
                                 <span>Subtotal</span>
                                 <span>₹{Math.floor(total * 92.65)}.00/-</span>
                             </div>
-
                             <div className="divider"></div>
-
                             <div className="summary-total">
                                 <span>Total Amount</span>
                                 <h2>₹{Math.floor(total * 92.65)}.00/-</h2>
                             </div>
-
                             <button className="checkout-btn">
                                 Proceed to Checkout
                             </button>
-
                             <p>
                                 <i className="fa-solid fa-lock"></i>
                                 Your order summary
                             </p>
                         </div>
                     )}
-
                 </div>
             </div>
         </>
